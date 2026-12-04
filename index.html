@@ -1,14 +1,68 @@
-SG AI VIDEO
-GENERATOR
-अपनी फोटो से AI वीडियो बनाने का प्लेटफॉर्म
 
-अपनी फोटो अपलोड करें
-No file chosen
-वीडियो का विवरण लिखें
-Describe your video...
 
-वीडियो की अवधि
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SG AI VIDEO GENERATOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:20px}
+.app{max-width:500px;margin:auto;background:#1d293b;padding:22px;border-radius:18px}
+h1{text-align:center;color:#55d6ff;font-size:27px}
+p{text-align:center;color:#cbd5e1}
+label{display:block;margin:20px 0 9px;font-weight:bold}
+input,textarea,select{width:100%;padding:14px;border:1px solid #52647c;border-radius:10px;background:#101827;color:white;font-size:16px}
+textarea{height:110px}
+button{width:100%;padding:16px;background:#087cf0;color:white;border:0;border-radius:10px;font-size:18px;font-weight:bold;margin-top:22px}
+#preview{width:100%;margin-top:15px;border-radius:12px;display:none}
+#status{text-align:center;color:#55d6ff}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>SG AI VIDEO GENERATOR</h1>
+<p>अपनी फोटो से AI वीडियो बनाने का प्लेटफॉर्म</p>
 
-5 Seconds
- Generate AI Video
-आपका AI वीडियो यहाँ तैयार होगा।
+<label>अपनी फोटो अपलोड करें</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview">
+
+<label>वीडियो का विवरण लिखें</label>
+<textarea id="prompt" placeholder="Describe your video..."></textarea>
+
+<label>वीडियो की अवधि चुनें</label>
+<select id="duration">
+<option value="5">5 Seconds</option>
+<option value="10">10 Seconds</option>
+<option value="15">15 Seconds</option>
+</select>
+
+<button onclick="generate()">Generate AI Video</button>
+<p id="status">आपका AI वीडियो यहाँ तैयार होगा।</p>
+</div>
+
+<script>
+const photo=document.getElementById('photo');
+photo.onchange=function(){
+if(this.files[0]){
+const preview=document.getElementById('preview');
+preview.src=URL.createObjectURL(this.files[0]);
+preview.style.display='block';
+}
+};
+function generate(){
+if(!photo.files.length){
+alert('पहले अपनी फोटो अपलोड करें');
+return;
+}
+if(!document.getElementById('prompt').value.trim()){
+alert('वीडियो का विवरण लिखें');
+return;
+}
+alert('आपका डिजाइन तैयार है। असली AI वीडियो बनाने के लिए अभी वीडियो जनरेशन API और सर्वर जोड़ना बाकी है।');
+}
+</script>
+</body>
+</html>

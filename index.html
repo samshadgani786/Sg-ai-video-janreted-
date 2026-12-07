@@ -88,10 +88,14 @@ async function generateVideo(){
    });
   }
 
-  const start=await fetch("/api/generate",{
+  fetch("https://sg-ai-video-generator.vercel.app/api/generate", {
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({prompt,imageBase64,duration})
+   body: JSON.stringify({
+  prompt: prompt,
+  imageBase64: imageBase64,
+  duration: duration
+})
   });
 
   const data=await start.json();
@@ -106,7 +110,7 @@ async function generateVideo(){
   for(let i=0;i<60;i++){
    await new Promise(r=>setTimeout(r,10000));
 
-   const check=await fetch("/api/generate",{
+   fetch("https://sg-ai-video-generator.vercel.app/api/generate", {
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({video_id:videoId})

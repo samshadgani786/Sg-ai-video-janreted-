@@ -99,7 +99,7 @@ async function generateVideo(){
 
   const data = await start.json();
 
-  if(!start.ok) throw new Error(data.error || "वीडियो शुरू नहीं हुआ");
+  if(!start.ok) throw new Error(JSON.stringify(data));
 
   const videoId = data.video_id || data.id || data.task_id;
 

@@ -1,28 +1,4 @@
-document.getElementById("photo").onchange = function(){
-  const file = this.files[0];
-  if(file){
-    const preview = document.getElementById("photoPreview");
-    preview.src = URL.createObjectURL(file);
-    preview.style.display = "block";
-  }
-};
 
-async function downloadVideo(){
-  const video = document.getElementById("result");
-  const response = await fetch(video.src);
-  const blob = await response.blob();
-  const url = URL.createObjectURL(blob);
-
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "SG-AI-Video.mp4";
-  a.click();
-
-  URL.revokeObjectURL(url);
-}
-
-document.getElementById("downloadBtn")
-.addEventListener("click", downloadVideo);
 <!DOCTYPE html>
 <html lang="hi">
 <head>

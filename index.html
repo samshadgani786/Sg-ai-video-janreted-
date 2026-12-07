@@ -1,4 +1,28 @@
+document.getElementById("photo").onchange = function(){
+  const file = this.files[0];
+  if(file){
+    const preview = document.getElementById("photoPreview");
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  }
+};
 
+async function downloadVideo(){
+  const video = document.getElementById("result");
+  const response = await fetch(video.src);
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "SG-AI-Video.mp4";
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("downloadBtn")
+.addEventListener("click", downloadVideo);
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -31,25 +55,34 @@ video{width:100%;margin-top:15px;border-radius:10px}
 <h3>Photo to Video</h3>
 
 <label>अपनी फोटो चुनें</label>
-<input type="file" id="photo" accept="image/*">
+<label>📸 अपनी फोटो चुनें</label>
+<input type="file" id="photo" accept="image/*" required>
 
-<label>वीडियो का विवरण लिखें</label>
-<textarea id="prompt" placeholder="बताइए फोटो में क्या होना चाहिए और कैसे चलना चाहिए..."></textarea>
+<img id="photoPreview" style="display:none;width:100%;margin-top:12px;border-radius:12px;">
 
-<label>वीडियो की अवधि</label>
+<label>🎬 वीडियो का विवरण लिखें</label>
+<textarea id="prompt" placeholder="बताइए फोटो में क्या हलचल होनी चाहिए"></textarea>
+
+<label>⏱️ वीडियो की अवधि चुनें</label>
 <select id="duration">
-<option value="5">5 सेकंड</option>
-<option value="8">8 सेकंड</option>
-<option value="10">10 सेकंड</option>
-<option value="12">12 सेकंड</option>
+  <option value="6">6 सेकंड</option>
+  <option value="8">8 सेकंड</option>
+  <option value="10">10 सेकंड</option>
 </select>
 
-<button id="generate" onclick="generateVideo()">Generate AI Video</button>
-<p id="status"></p>
-<video id="result" controls hidden></video>
-</div>
-</div>
+<button id="generate" onclick="generateVideo()">
+  Generate AI Video
+</button>
 
+<p id="status"></p>
+
+<video id="result" controls hidden style="width:100%"></video>
+
+<a id="downloadBtn" hidden
+   style="display:block;background:#087eaf;color:white;padding:15px;text-align:center;border-radius:10px;margin-top:15px;"
+   download="SG-AI-Video.mp4">
+   ⬇️ Download Video
+ </a>
 <script>
 async function generateVideo(){
  const button=document.getElementById("generate");

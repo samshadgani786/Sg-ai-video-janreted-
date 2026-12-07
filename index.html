@@ -1,45 +1,205 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SG AI Video Generator</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:20px;background:#101827;color:white;font-family:Arial,sans-serif}
-.app{max-width:500px;margin:auto}
-h1{text-align:center;color:#55d6ff;font-size:25px}
-p{text-align:center;color:#cbd5e1}
-.card{background:#1e293b;padding:18px;border-radius:14px;margin-top:20px}
-label{display:block;margin:15px 0 8px}
-input,textarea,select,button{width:100%;padding:13px;border-radius:8px;border:1px solid #475569;font-size:16px}
-input,textarea,select{background:#0f172a;color:white}
-textarea{height:100px}
-button{background:#087eaf;color:white;border:0;font-weight:bold;margin-top:18px}
-button:disabled{opacity:.5}
-#status{white-space:pre-wrap;line-height:1.5}
-video{width:100%;margin-top:15px;border-radius:10px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 500px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  color: #55d6ff;
+  font-size: 25px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.card {
+  background: #1e293b;
+  padding: 17px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.topbar h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#downloadBtn {
+  display: inline-block;
+  background: #087eaf;
+  color: white;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+#downloadBtn[hidden] {
+  display: none;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+  font-size: 15px;
+}
+
+#photo {
+  display: none;
+}
+
+.upload-btn {
+  display: block;
+  background: linear-gradient(135deg,#087eaf,#2563eb);
+  padding: 16px;
+  text-align: center;
+  border-radius: 11px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border: 1px solid #38bdf8;
+}
+
+#photoPreview {
+  display: none;
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: #0f172a;
+}
+
+textarea, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+button {
+  background: #087eaf;
+  color: white;
+  border: 0;
+  font-weight: bold;
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 10px;
+  width: 100%;
+  font-size: 16px;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+#status {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  text-align: center;
+  margin-top: 15px;
+}
+
+#result {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 10px;
+  background: black;
+}
+
+.note {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.5;
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <h1>SG AI VIDEO GENERATOR</h1>
-<p>AI Photo to Video Studio</p>
+<p class="subtitle">Photo to Video Studio</p>
 
 <div class="card">
-<h3>Photo to Video</h3>
 
-<label>अपनी फोटो चुनें</label>
-<label>📸 अपनी फोटो चुनें</label>
-<input type="file" id="photo" accept="image/*" required>
+<div class="topbar">
+  <h3>Photo to Video</h3>
 
-<img id="photoPreview" style="display:none;width:100%;margin-top:12px;border-radius:12px;">
+  <a id="downloadBtn"
+     href="#"
+     hidden
+     download="SG-AI-Video.mp4">
+     ⬇ Download
+  </a>
+</div>
+
+<label>📷 अपनी फोटो चुनें</label>
+
+<label for="photo" class="upload-btn">
+  📸 फोटो अपलोड करें
+</label>
+
+<input type="file" id="photo" accept="image/*">
+
+<img id="photoPreview" alt="Photo Preview">
 
 <label>🎬 वीडियो का विवरण लिखें</label>
-<textarea id="prompt" placeholder="बताइए फोटो में क्या हलचल होनी चाहिए"></textarea>
+
+<textarea id="prompt"
+placeholder="बताइए फोटो में क्या बदलाव होना चाहिए..."></textarea>
+
+<label>📐 वीडियो का साइज चुनें</label>
+
+<select id="ratio">
+  <option value="9:16">9:16 - मोबाइल वीडियो</option>
+  <option value="16:9">16:9 - वाइड स्क्रीन</option>
+  <option value="1:1">1:1 - स्क्वायर</option>
+  <option value="4:5">4:5 - फेसबुक पोस्ट</option>
+</select>
 
 <label>⏱️ वीडियो की अवधि चुनें</label>
+
 <select id="duration">
   <option value="6">6 सेकंड</option>
   <option value="8">8 सेकंड</option>
@@ -47,105 +207,183 @@ video{width:100%;margin-top:15px;border-radius:10px}
 </select>
 
 <button id="generate" onclick="generateVideo()">
-  Generate AI Video
+  Generate Video
 </button>
 
 <p id="status"></p>
 
-<video id="result" controls hidden style="width:100%"></video>
+<video id="result" controls playsinline hidden></video>
 
-<a id="downloadBtn" hidden
-   style="display:block;background:#087eaf;color:white;padding:15px;text-align:center;border-radius:10px;margin-top:15px;"
-   download="SG-AI-Video.mp4">
-   ⬇️ Download Video
- </a>
+<p class="note">
+वीडियो तैयार होने पर ऊपर Download बटन दिखाई देगा।
+</p>
+
+</div>
+</div>
+
 <script>
-async function generateVideo(){
- const button = document.getElementById("generate");
- const status = document.getElementById("status");
- const photo = document.getElementById("photo").files[0];
- const prompt = document.getElementById("prompt").value.trim();
- const duration = document.getElementById("duration").value;
+const API_URL =
+"https://sg-ai-video-generator.vercel.app/api/generate";
 
- if(!prompt){
-  status.textContent = "पहले वीडियो का विवरण लिखें।";
-  return;
- }
+// फोटो प्रीव्यू
+document.getElementById("photo").addEventListener("change", function() {
+  const photo = this.files[0];
+  const preview = document.getElementById("photoPreview");
 
- button.disabled = true;
- status.textContent = "वीडियो बन रहा है...";
-
- try {
-  let imageBase64 = null;
-
-  if(photo){
-   imageBase64 = await new Promise((resolve,reject)=>{
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(photo);
-   });
-  }
-
-  const start = await fetch("https://sg-ai-video-generator.vercel.app/api/generate", {
-   method: "POST",
-   headers: {"Content-Type":"application/json"},
-   body: JSON.stringify({
-    prompt,
-    imageBase64,
-    duration 
-   })
-  });
-
-  const data = await start.json();
-
-  if(!start.ok) throw new Error(JSON.stringify(data));
-
-  const videoId = data.video_id || data.id || data.task_id;
-
-  if(!videoId) throw new Error("Video ID नहीं मिली");
-
-  for(let i=0;i<60;i++){
-   await new Promise(r=>setTimeout(r,10000));
-
-   const check = await fetch("https://sg-ai-video-generator.vercel.app/api/generate", {
-    method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({video_id:videoId})
-   });
-
-   const result = await check.json();
-
-   if(!check.ok) throw new Error(result.error || "स्टेटस नहीं मिला");
-
-   if(result.status === "completed" && result.url){
-    const video = document.getElementById("result");
-    video.src = result.url;
-    video.hidden = false;
-    status.textContent = "आपका वीडियो तैयार है!";
-    button.disabled = false;
-    return;
-   }
-
-   if(result.status === "failed"){
-    throw new Error(result.error || "वीडियो नहीं बना");
-   }
-
-   status.textContent = "वीडियो तैयार हो रहा है...";
-  }
-
-  status.textContent = "वीडियो बनने में समय लग रहा है।";
-
- } catch(error) {
-  status.textContent = "त्रुटि: " + error.message;
- }
-
- button.disabled = false;
+  if (photo) {
+    if (preview.dataset.oldUrl) {
+      URL.revokeObjectURL(preview.dataset.oldUrl);
     }
-  
-</script>
-</div>
-</div>
-</body>
-</html>
 
+    const imageUrl = URL.createObjectURL(photo);
+    preview.src = imageUrl;
+    preview.dataset.oldUrl = imageUrl;
+    preview.style.display = "block";
+  } else {
+    preview.style.display = "none";
+  }
+});
+
+async function generateVideo() {
+
+  const button = document.getElementById("generate");
+  const status = document.getElementById("status");
+  const photo = document.getElementById("photo").files[0];
+  const prompt = document.getElementById("prompt").value.trim();
+  const duration = document.getElementById("duration").value;
+  const ratio = document.getElementById("ratio").value;
+  const video = document.getElementById("result");
+  const download = document.getElementById("downloadBtn");
+
+  if (!prompt) {
+    status.textContent = "कृपया वीडियो का विवरण लिखें।";
+    return;
+  }
+
+  button.disabled = true;
+  download.hidden = true;
+  video.hidden = true;
+  video.removeAttribute("src");
+  status.textContent = "वीडियो बनाया जा रहा है...";
+
+  try {
+
+    let imageBase64 = null;
+
+    if (photo) {
+      imageBase64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(photo);
+      });
+    }
+
+    const start = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt: prompt,
+        imageBase64: imageBase64,
+        duration: duration,
+        aspectRatio: ratio
+      })
+    });
+
+    const data = await start.json();
+
+    if (!start.ok) {
+      throw new Error(data.error || JSON.stringify(data));
+    }
+
+    const videoId =
+      data.video_id || data.id || data.task_id;
+
+    if (!videoId) {
+      throw new Error("Video ID नहीं मिली।");
+    }
+
+    let completed = false;
+
+    for (let i = 0; i < 60; i++) {
+
+      await new Promise(resolve =>
+        setTimeout(resolve, 10000)
+      );
+
+      status.textContent =
+        "वीडियो तैयार हो रहा है... कृपया इंतजार करें।";
+
+      const check = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          video_id: videoId
+        })
+      });
+
+      const result = await check.json();
+
+      if (!check.ok) {
+        throw new Error(
+          result.error || "वीडियो की जाँच नहीं हो पाई।"
+        );
+      }
+
+      if (
+        result.status === "completed" &&
+        (result.url || result.video_url)
+      ) {
+
+        const videoUrl =
+          result.url || result.video_url;
+
+        video.src = videoUrl;
+        video.hidden = false;
+
+        download.href = videoUrl;
+        download.hidden = false;
+
+        status.textContent =
+          "आपका वीडियो तैयार है!";
+
+        completed = true;
+        break;
+      }
+
+      if (
+        result.status === "failed" ||
+        result.status === "error"
+      ) {
+        throw new Error(
+          result.error || "वीडियो नहीं बन पाया।"
+        );
+      }
+    }
+
+    if (!completed) {
+      throw new Error(
+        "वीडियो बनने में समय लग रहा है। बाद में दोबारा जाँचें।"
+      );
+    }
+
+  } catch (error) {
+
+    status.textContent =
+      "त्रुटि: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+}
+</script>
+
+</body>
+  </html>
+  

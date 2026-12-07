@@ -66,7 +66,7 @@ export default async function handler(req, res) {
       mode: imageBase64 ? "keyframe" : "text",
       seconds,
       size: "720P",
-      aspect_ratio: "9:16",
+      
       n: 1
     };
 

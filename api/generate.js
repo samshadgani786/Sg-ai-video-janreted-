@@ -1,3 +1,4 @@
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -13,6 +14,8 @@ export default async function handler(req, res) {
     });
   }
 
+  const model = "agnes-video-2.5-flash";
+
   try {
     const {
       prompt,
@@ -20,8 +23,6 @@ export default async function handler(req, res) {
       duration,
       video_id
     } = req.body || {};
-
-    const model = "agnes-video-2.5-flash";
 
     // Check video status
     if (video_id) {
@@ -31,35 +32,35 @@ export default async function handler(req, res) {
         "&model_name=" +
         encodeURIComponent(model);
 
-      const result = await fetch(url, {
+      const response = await fetch(url, {
         headers: {
           Authorization: `Bearer ${apiKey}`
         }
       });
 
-      const data = await result.json();
-      return res.status(result.status).json(data);
+      const data = await response.json();
+
+      return res.status(response.status).json(data);
     }
 
-    // Start a new video
     if (!prompt || !prompt.trim()) {
       return res.status(400).json({
         error: "Video prompt likhiye."
       });
     }
 
-    const seconds = Math.min(
-      12,
-      Math.max(4, Number(duration) || 5)
+    const seconds = String(
+      Math.min(12, Math.max(4, Number(duration) || 6))
     );
 
     const body = {
       model,
       prompt: prompt.trim(),
-      mode: imageBase64 ? "img2video" : "text",
+      mode: imageBase64 ? "keyframe" : "text",
       seconds,
       size: "720P",
-      aspect_ratio: "9:16"
+      aspect_ratio: "9:16",
+      n: 1
     };
 
     if (imageBase64) {
@@ -87,4 +88,4 @@ export default async function handler(req, res) {
       error: error.message || "Video API error"
     });
   }
-}
+                        }

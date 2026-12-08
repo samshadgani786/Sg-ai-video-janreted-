@@ -23,12 +23,27 @@ body {
   margin: auto;
 }
 
-h1 {
+.brand-name {
   text-align: center;
-  color: #55d6ff;
-  font-size: 25px;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 0.65;
+  margin: 10px 0;
 }
 
+.brand-name span {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-name span:first-child {
+  color: #25dfff;
+}
+
+.brand-name span:last-child {
+  color: #e84bff;
+}
 .subtitle {
   text-align: center;
   color: #cbd5e1;
@@ -161,7 +176,10 @@ button:disabled {
   <img src="file_00000000c85c82119ec8fd1e96549ddc.png"
 alt="SGrox Logo"
 style="width:180px; max-width:80%; display:block; margin:10px auto;">
-<h1>SGrox</h1>
+<h1 class="brand-name">
+  <span>SG</span>
+  <span>ROX</span>
+</h1>
 <p class="subtitle">AI Video Generator</p>
 
 <div class="card">

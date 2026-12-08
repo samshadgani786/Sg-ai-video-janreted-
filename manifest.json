@@ -2,7 +2,9 @@
 {
   "name": "SG ROX AI Video Generator",
   "short_name": "SG ROX",
+  "description": "Create AI videos from your photos with SG ROX.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#101827",
   "theme_color": "#101827",

@@ -1,0 +1,16 @@
+
+{
+  "name": "SG ROX AI Video Generator",
+  "short_name": "SG ROX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./file_00000000c85c82119ec8fd1e96549ddc.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

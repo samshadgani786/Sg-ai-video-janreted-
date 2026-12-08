@@ -265,7 +265,32 @@ document.getElementById("photo").addEventListener("change", function() {
     preview.style.display = "none";
   }
 });
+async function compressPhoto(file) {
+  const image = await createImageBitmap(file);
+  const maxSize = 720;
+  const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
 
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  image.close();
+
+  const blob = await new Promise(resolve =>
+    canvas.toBlob(resolve, "image/jpeg", 0.5)
+  );
+
+  if (!blob) throw new Error("फोटो छोटा नहीं हो पाया");
+
+  return await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+  }
 async function generateVideo() {
 
   const button = document.getElementById("generate");
@@ -289,17 +314,11 @@ async function generateVideo() {
   status.textContent = "वीडियो बनाया जा रहा है...";
 
   try {
+let imageBase64 = null;
 
-    let imageBase64 = null;
-
-    if (photo) {
-      imageBase64 = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(photo);
-      });
-    }
+if (photo) {
+  imageBase64 = await compressPhoto(photo);
+  }
 
     const start = await fetch(API_URL, {
       method: "POST",

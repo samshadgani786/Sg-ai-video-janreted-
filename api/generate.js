@@ -46,11 +46,11 @@ export default async function handler(req, res) {
     const buffer = Buffer.from(cleanImage, "base64");
 
     const form = new FormData();
-
-    form.append(
-      "image",
-      new Blob([buffer], { type: "image/jpeg" }),
-      "photo.jpg"
+form.append(
+  "file",
+  new Blob([buffer], { type: "image/jpeg" }),
+  "photo.jpg"
+);
     );
 
     const response = await fetch(
